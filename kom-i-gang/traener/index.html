@@ -65,6 +65,7 @@
   .luk{display:block;margin:0 0 4px auto;background:none;border:0;color:var(--kridt);font:700 16px var(--skrift);padding:12px;cursor:pointer}
   .js section[data-del]:not(.vis),.js h1:not(.vis),.js .lede:not(.vis){display:none}
   .iapp .vej,.iapp footer,.iapp .spm{display:none}.iapp .logo{pointer-events:none}
+.as-m{display:inline-block;padding:12px 12px 12px 0;line-height:0}.as-m img{display:block;height:48px;width:auto}.as-en,html[lang=en] .as-da{display:none}html[lang=en] .as-en{display:inline-block}
 </style>
 </head>
 <body>
@@ -77,7 +78,7 @@
   <h1 data-del="traener" data-en="Get started as a <span>coach</span>">Kom i gang som <span>træner</span></h1>
   <p class="lede" data-del="spiller" data-en="Five short films for you and the team around you. The films are in Danish.">Fem korte film til dig og teamet omkring dig.</p>
   <p class="lede" data-del="traener" data-en="Three short films for coaches. The films are in Danish.">Tre korte film til dig, der er træner.</p>
-  <nav class="faner" aria-label="Film"><a href="#spiller" data-en="Player">Spiller</a><a href="#traener" data-en="Coach">Træner</a></nav>
+  <nav class="faner" aria-label="Film"><a href="../spiller/" data-en="Player">Spiller</a><a href="#traener" data-en="Coach">Træner</a></nav>
   <section data-del="spiller">
     <ul class="film-liste">
       <li id="kom-med-i-din-klub"><a class="film" href="../film/kom-med-i-din-klub.mp4" data-film="kom-med-i-din-klub">
@@ -96,7 +97,7 @@
         <span class="rude"><img src="../film/bliv-venner-og-foelg-live.jpg" width="540" height="720" alt="" loading="lazy"><span class="spil" aria-hidden="true"></span></span>
         <b data-en="Become friends, and watch each other live">Bliv venner, og se hinanden live</b><span class="under"><span data-en="With the QR code on your card">Med QR-koden på dit kort</span> · <span class="tid" data-en="38 sec.">38 sek.</span></span></a></li>
     </ul>
-    <div class="vej"><a class="knap" href="https://apps.apple.com/dk/app/streaktennis/id6812505561" data-en="Get StreakTennis on the App Store">Hent StreakTennis i App Store</a><a href="../../demo/" data-en="Try the demo">Prøv demoen</a></div>
+    <div class="vej"><a class="as-m as-da" href="https://apps.apple.com/dk/app/streaktennis/id6812505561"><img src="../../app-store-da.svg" width="144" height="48" alt="Hent StreakTennis i App Store"></a><a class="as-m as-en" href="https://apps.apple.com/dk/app/streaktennis/id6812505561"><img src="../../app-store-en.svg" width="144" height="48" alt="Download StreakTennis on the App Store"></a><a href="../../demo/" data-en="Try the demo">Prøv demoen</a></div>
     <div class="spm"><h2 data-en="Questions">Spørgsmål</h2>
       <details><summary data-en="How do I join my club?">Hvordan kommer jeg med i min klub?</summary><p data-en="Your coach sends you a link. Tap it, and say yes.">Din træner sender dig et link. Tryk på det, og sig ja.</p></details>
       <details><summary data-en="I have Android or a computer">Jeg har Android eller en computer</summary><p data-en="Then you use <a href='https://tennis.sportsainalytics.com/StreakTennis/'>StreakTennis in the browser</a>.">Så bruger du <a href='https://tennis.sportsainalytics.com/StreakTennis/'>StreakTennis i browseren</a>.</p></details>
@@ -154,7 +155,7 @@
     if(h==="spiller"||h==="traener")vis(h);else if(!d.querySelector("section.vis"))vis("traener");
   }
   d.addEventListener("click",function(ev){
-    var f=ev.target.closest("[data-film]"),t=ev.target.closest(".faner a");
+    var f=ev.target.closest("[data-film]"),t=ev.target.closest(".faner a[href^='#']");
     if(f&&!ev.metaKey&&!ev.ctrlKey){ev.preventDefault();spil(f.getAttribute("data-film"))}
     else if(t){ev.preventDefault();history.replaceState(null,"",t.getAttribute("href"));vis(t.getAttribute("href").slice(1))}
     else if(ev.target===dlg)dlg.close();
